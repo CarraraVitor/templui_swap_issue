@@ -27,6 +27,7 @@ will swap the MutationObserver for addEventListener("DOMContentLoaded"), allowin
 --- 
 ### ORIGINAL ISSUE:
 Drawer/Sheet Initial Setup Doesn't Run on Page Load
+https://github.com/templui/templui/issues/392
 
 
 ### Environment
