@@ -14,7 +14,7 @@ func main() {
 	)
 
 	app.HandleFunc("/", handlePage)
-	app.HandleFunc("/swap", handleSwap)
+	app.HandleFunc("/changeBody", handleChangeBody)
 	http.ListenAndServe("localhost:8000", app)
 }
 
@@ -22,6 +22,6 @@ func handlePage(w http.ResponseWriter, r *http.Request) {
 	example.PageExample().Render(context.Background(), w)
 }
 
-func handleSwap(w http.ResponseWriter, r *http.Request) {
-	example.Section().Render(context.Background(), w)
+func handleChangeBody(w http.ResponseWriter, r *http.Request) {
+	example.Change().Render(context.Background(), w)
 }

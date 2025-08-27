@@ -1,111 +1,61 @@
 package example
 
 import (
-	"fmt"
+    "fmt"
+    "math/rand/v2"
 
-    "tuissue/components/rating"
-	"tuissue/components/modal"
-	"tuissue/components/button"
-	"tuissue/components/selectbox"
+    "tuissue/components/sheet"
 )
 
 templ PageExample() {
-    @Page("Example") {
-        <div class="min-w-[600px] max-w-0.5 mx-auto">
-            @Select()
-            @Section()
-            @Modal()
+    @Page("TemplUI Drawer Issue") {
+        @BasicDrawer()
+        @Other()
+    }
+}
+
+templ BasicDrawer() {
+    @sheet.Trigger(sheet.TriggerProps{
+        Class: "p-4 my-2",
+        For: "basic-drawer",
+    }) {
+        <button class="border rounded-md bg-foreground text-accent"> 
+            open it
+        </button>
+    }
+    @sheet.Content(sheet.ContentProps{
+    ID: "basic-drawer",
+        InitialOpen: true,
+    }) {
+        <div class="max-w-1/4">
+            just a basic drawer
         </div>
     }
 }
 
-templ Select() {
-    @selectbox.SelectBox(selectbox.Props{
-        Attributes: templ.Attributes{
-            "hx-get": "/swap",
-            "hx-include": "input[name='SELECT']",
-            "hx-trigger": "change from:input[name='SELECT']",
-            "hx-target": "#the-section",
-            "hx-swap": "outerHTML",
-        },
-    }) {
-        @selectbox.Trigger(selectbox.TriggerProps{
-            Name: "SELECT",
-        }){
-            @selectbox.Value() { SELECT }
-        }
-
-        @selectbox.Content() {
-            @selectbox.Group() {
-                for i := range 5 {
-                    @selectbox.Item(selectbox.ItemProps{
-                        Value: fmt.Sprintf("%d", i),
-                    }) {
-                        { i }
-                    }
-                }
-            }
-        }
-    }
-}
-
-templ Section() {
-    <section id="the-section" class="flex flex-col gap-2">
-        for i := range 5 {
-            @Card(i)  
-        }
+templ Other() {
+    <section class="border border-black">
+        <h1> here's just  some section with some stuff in it </h1>
+        <p> <strong> importantly </strong> this is where some other changes occurs to the body </p>
+        <form 
+            hx-post="/changeBody"
+            hx-target="#change-target"
+            hx-swap="innerHTML"
+        >
+            <div id="change-target" class="p-4">
+                <p class="p-2 border border-dashed border-black">  this is where the response will go. </p>
+            </div>
+            <button class="border rounded-md bg-foreground text-accent" type="submit"> 
+                change 
+            </button>
+        </form>
     </section>
 }
 
-templ Card(value int) {
-    <div id={fmt.Sprintf("card-%d", value)} class="w-64 p-4 border rounded-md flex flex-col justify-around items-center gap-2">
-        @modal.Trigger(modal.TriggerProps{
-            ModalID: "the-modal",
-        }) {
-            @button.Button() {
-                Open Modal
-            }
-        }
-        @Rating(value)
-    </div>
+templ Change() {
+    <p> this is the change response. here's some random number to illustrate the change: {randomN()} </p>
 }
 
-templ Modal() {
-    @modal.Modal(modal.Props{
-        ID:    "the-modal",
-        Class: "w-fit relative",
-    }) {
-        @modal.Close(modal.CloseProps{
-            ModalID: "the-modal",
-        }) {
-            @button.Button(button.Props{
-                Variant: button.VariantDestructive,
-            }) {
-                X
-            }
-        }
-        @modal.Body(modal.BodyProps{ID: "the-modal-body"}) {
-            <div> some stuff in the modal body </div>
-        }
-    }
-}
-
-templ Rating(value int) {
-    @rating.Rating(rating.Props{
-        ID:        fmt.Sprintf("rating-%d", value),
-        Name:      "RatingValue",
-        Value:     float64(value),
-    }) {
-        @rating.Group(rating.GroupProps{
-            Class: "relative",
-        }) {
-            for i := 1; i <= 5; i++ {
-                @rating.Item(rating.ItemProps{
-                    Value: i,
-                    Style: rating.StyleStar,
-                    Class: "z-10",
-                })
-            }
-        }
-    }
+func randomN() string {
+    return fmt.Sprintf("%d", rand.Int())
 }
