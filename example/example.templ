@@ -1,12 +1,63 @@
 package example
 
 import (
+    "fmt"
+    "math/rand/v2"
+
+    "tuissue/components/sheet"
 )
 
 templ PageExample() {
-    @Page("Example") {
-        <div class="min-w-[600px] max-w-0.5 mx-auto">
+    @Page("TemplUI Drawer Issue") {
+        @BasicDrawer()
+        @Other()
+    }
+}
+
+templ BasicDrawer() {
+    @sheet.Trigger(sheet.TriggerProps{
+        Class: "p-4 my-2",
+        For: "basic-drawer",
+    }) {
+        <button class="border rounded-md bg-foreground text-accent"> 
+            open it
+        </button>
+    }
+    @sheet.Content(sheet.ContentProps{
+    ID: "basic-drawer",
+        Side: sheet.SideTop,
+        InitialOpen: true,
+    }) {
+        <div class="max-w-1/4">
+            just a basic drawer
         </div>
     }
+}
+
+templ Other() {
+    <section class="border border-black">
+        <h1> here's just  some section with some stuff in it </h1>
+        <p> <strong> importantly </strong> this is where some other changes occurs to the body </p>
+        <form 
+            hx-post="/changeBody"
+            hx-target="#change-target"
+            hx-swap="innerHTML"
+        >
+            <div id="change-target" class="p-4">
+                <p class="p-2 border border-dashed border-black">  this is where the response will go. </p>
+            </div>
+            <button class="border rounded-md bg-foreground text-accent" type="submit"> 
+                change 
+            </button>
+        </form>
+    </section>
+}
+
+templ Change() {
+    <p> this is the change response. here's some random number to illustrate the change: {randomN()} </p>
+}
+
+func randomN() string {
+    return fmt.Sprintf("%d", rand.Int())
 }
 
