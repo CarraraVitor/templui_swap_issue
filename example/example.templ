@@ -15,22 +15,24 @@ templ PageExample() {
 }
 
 templ BasicDrawer() {
-    @sheet.Trigger(sheet.TriggerProps{
-        Class: "p-4 my-2",
-        For: "basic-drawer",
-    }) {
-        <button class="border rounded-md bg-foreground text-accent"> 
-            open it
-        </button>
-    }
-    @sheet.Content(sheet.ContentProps{
-    ID: "basic-drawer",
+    @sheet.Sheet(sheet.Props{
+        ID: "basic-drawer",
         Side: sheet.SideTop,
-        InitialOpen: true,
+        Open: true,
     }) {
-        <div class="max-w-1/4">
-            just a basic drawer
-        </div>
+        @sheet.Trigger(sheet.TriggerProps{
+            Class: "p-4 my-2",
+        }) {
+            <button class="border rounded-md bg-foreground text-accent"> 
+                open it
+            </button>
+        }
+        @sheet.Content(sheet.ContentProps{
+        }) {
+            <div class="max-w-1/4">
+                just a basic drawer
+            </div>
+        }
     }
 }
 
