@@ -1,9 +1,7 @@
 package main
 
 import (
-	"context"
 	"net/http"
-	"tuissue/example"
 )
 
 func main() {
@@ -19,9 +17,7 @@ func main() {
 }
 
 func handlePage(w http.ResponseWriter, r *http.Request) {
-	example.PageExample().Render(context.Background(), w)
 }
 
 func handleSwap(w http.ResponseWriter, r *http.Request) {
-	example.Section().Render(context.Background(), w)
 }
