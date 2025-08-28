@@ -2,6 +2,7 @@ package main
 
 import (
 	"net/http"
+	"tuissue/example"
 )
 
 func main() {
@@ -12,12 +13,14 @@ func main() {
 	)
 
 	app.HandleFunc("/", handlePage)
-	app.HandleFunc("/swap", handleSwap)
+	app.HandleFunc("/changeBody", handleSwap)
 	http.ListenAndServe("localhost:8000", app)
 }
 
 func handlePage(w http.ResponseWriter, r *http.Request) {
+	example.PageExample().Render(r.Context(), w)
 }
 
 func handleSwap(w http.ResponseWriter, r *http.Request) {
+	example.Change().Render(r.Context(), w)
 }

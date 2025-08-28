@@ -45,8 +45,8 @@ templ Other() {
             hx-target="#change-target"
             hx-swap="innerHTML"
         >
-            <div id="change-target" class="p-4">
-                <p class="p-2 border border-dashed border-black">  this is where the response will go. </p>
+            <div id="change-target" class="p-4 border border-dashed border-black">
+                <p class="p-2">  this is where the response will go. </p>
             </div>
             <button class="border rounded-md bg-foreground text-accent" type="submit"> 
                 change 
@@ -56,7 +56,7 @@ templ Other() {
 }
 
 templ Change() {
-    <p> this is the change response. here's some random number to illustrate the change: {randomN()} </p>
+    <p class="p-2"> this is the change response. here's some random number to illustrate the change: {randomN()} </p>
 }
 
 func randomN() string {
